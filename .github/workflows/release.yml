@@ -1,0 +1,77 @@
+name: Desktop builds
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and package ${{ matrix.archive }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            archive: vbr-Linux-x86_64.tar.gz
+          - runner: windows-2025
+            archive: vbr-Windows-x86_64.zip
+          - runner: macos-15
+            archive: vbr-macOS-arm64.zip
+          - runner: macos-15-intel
+            archive: vbr-macOS-x86_64.zip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Install verified Godot editor and release template
+        run: python tools/setup_godot.py
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build native package
+        run: python tools/build.py
+      - name: Run offline tests and exercise the packaged app
+        run: python tools/check.py --package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.archive }}
+          path: dist/${{ matrix.archive }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    name: Publish release
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: vbr-*
+          merge-multiple: true
+          path: release
+      - name: Publish the four tested packages and checksums
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          packages=(vbr-Linux-x86_64.tar.gz vbr-Windows-x86_64.zip vbr-macOS-arm64.zip vbr-macOS-x86_64.zip)
+          sha256sum "${packages[@]}" > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" "${packages[@]}" SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "vbr ${GITHUB_REF_NAME#v}"

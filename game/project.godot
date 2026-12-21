@@ -1,0 +1,30 @@
+config_version=5
+
+[application]
+config/name="vbr"
+config/version="1.4"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="vbr"
+run/main_scene="res://main.tscn"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.043, 0.133, 0.157, 1)
+run/max_fps=120
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/energy_saving/keep_screen_on=true
+
+[audio]
+driver/driver="Dummy"
+
+[internationalization]
+locale/test="en"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.043, 0.133, 0.157, 1)
+anti_aliasing/quality/msaa_3d=1
