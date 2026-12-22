@@ -4,4 +4,4 @@ dbus-fast==5.2.0 ; sys_platform == "linux"
 fit-tool==0.10.0
 fitdecode==0.11.0
 pyinstaller==6.22.3
-imageio-ffmpeg==0.8.2
+PySide6-Essentials==6.11.3

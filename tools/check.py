@@ -1,26 +1,21 @@
+import argparse
 import subprocess
 import sys
 import tempfile
 
-from desktop import ROOT, editor, isolated_environment
+from desktop import ROOT, isolated_environment
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--package", action="store_true")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
         env = isolated_environment(folder)
-        commands = [[editor(), "--headless", "--path", "game", "--script", f"../tests/{name}.gd"]
-                    for name in ("ride", "window", "gpx", "bluetooth", "ble_recovery", "strava", "workout", "session", "photo")]
-        commands.extend([[sys.executable, f"tests/{name}.py"] for name in (
-            "test_ble", "test_ftms", "test_fit", "test_strava", "test_release")])
-        if "--package" in sys.argv:
-            commands.append([sys.executable, "tests/packaged.py"])
-        for command in commands:
-            print(command[-1], flush=True)
-            result = subprocess.run(command, cwd=ROOT, env=env, stdout=subprocess.PIPE,
-                                    stderr=subprocess.STDOUT, encoding="utf-8", timeout=120)
-            print(result.stdout.strip())
-            if result.returncode or "ERROR:" in result.stdout:
-                raise SystemExit(1)
+        subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
+                       cwd=ROOT, env=env, check=True)
+        if args.package:
+            subprocess.run([sys.executable, "tests/packaged.py"], cwd=ROOT, env=env, check=True)
 
 
 if __name__ == "__main__":

@@ -84,6 +84,7 @@ class Store:
         temporary = None
         try:
             encrypted = credential("encrypt", json.dumps(data).encode())
+            self.path.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
             with NamedTemporaryFile(dir=self.path.parent, delete=False) as out:
                 temporary = out.name
                 out.write(encrypted)

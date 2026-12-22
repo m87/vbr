@@ -1,15 +1,16 @@
 import json
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import fitdecode
 
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from desktop import ROOT, editor, isolated_environment
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from vbr.logbook import Logbook
 
 
 def decode(path):
@@ -19,17 +20,70 @@ def decode(path):
 
 
 class ExportTest(unittest.TestCase):
+    def test_hr_only(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder)
+            book = Logbook(target)
+            ride = SimpleNamespace(active=0, mass=85, speed=0, distance=0, altitude=100, ascent=0)
+            book.begin(ride, {})
+            for active, sample in [(1, {"heart_rate_bpm": 120}), (1.1, {"heart_rate_bpm": 130}),
+                                   (2, {}), (3, {"heart_rate_bpm": 126})]:
+                ride.active = active
+                book.record(ride, sample)
+            book.event("finish", ride, {})
+            self.assertEqual(book.save_fit(target / "hr.fit", True), "")
+            records = records_from(target)
+            self.assertEqual([row["heart_rate"] for row in records], [120, 126])
+            self.assertTrue(all("power" not in row for row in records))
+            invalid = Logbook(target / "hr.fit")
+            self.assertTrue(invalid.begin(ride, {}))
+            self.assertTrue(invalid.error)
+            self.assertFalse(invalid.ride_id)
+
     def test_recorded_ride(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder)
-            env = isolated_environment(folder)
-            env["VBR_FIT_TEST_DIR"] = target.as_posix()
-            run = subprocess.run([editor(), "--headless", "--path",
-                                  "game", "--script", "../tests/logbook.gd"], cwd=ROOT, env=env,
-                                 capture_output=True, encoding="utf-8", timeout=60)
-            self.assertEqual(run.returncode, 0, run.stderr + run.stdout)
-            self.assertNotIn("SCRIPT ERROR", run.stderr)
-            expected = json.loads(next(s for s in run.stdout.splitlines() if s.startswith("{")))
+            clock = self.enterContext(patch("vbr.logbook.monotonic", return_value=100.0))
+            ride = SimpleNamespace(active=0.0, mass=85, distance=0.0, speed=0.0,
+                                   ascent=0.0, altitude=370)
+            sample = dict(power_w=180, power_source="FTMS", cadence_rpm=80.5,
+                          cadence_source="FTMS", heart_rate_bpm=125, heart_rate_source="HR")
+            book = Logbook(target)
+            self.assertEqual(book.begin(ride, sample), "")
+            self.assertEqual(book.ride_id, "")
+            self.assertTrue(book.save_fit(target / "partial.fit", True))
+            ride.active = ride.distance = 1.0
+            book.record(ride, sample)
+            del sample["heart_rate_bpm"]
+            sample["power_w"] = 0
+            ride.active = ride.distance = 2.0
+            book.record(ride, sample)
+            ride.active = ride.distance = 2.25
+            clock.return_value = 102.25
+            book.event("pause", ride, sample)
+            clock.return_value += 1.1
+            book.record(ride, sample)
+            book.event("resume", ride, sample)
+            sample["power_w"] = 210
+            ride.active = ride.distance = 3.0
+            book.record(ride, sample)
+            ride.active = ride.distance = 3.5
+            book.event("pause", ride, {})
+            clock.return_value += 0.1
+            book.event("finish", ride, sample)
+            expected = dict(distance=3.5, active=3.5, elapsed=4.7)
+            self.assertRegex(book.ride_id, r"^[0-9]+-[0-9a-f]{16}\.jsonl$")
+            self.assertTrue(book.save_fit(target / "missing" / "ride.fit", True))
+            self.assertEqual(book.error, "")
+            for filename, include_hr in (("hr.fit", True), ("private.fit", False)):
+                self.assertEqual(book.save_fit(target / filename, include_hr), "")
+            ride.active = ride.distance = 0.0
+            sample["heart_rate_bpm"] = 257
+            book.begin(ride, sample)
+            ride.active = ride.distance = 3.5
+            sample["heart_rate_bpm"] = 254
+            book.event("finish", ride, sample)
+            self.assertEqual(book.save_fit(target / "fraction.fit", True), "")
             for filename in ("hr.fit", "private.fit"):
                 msgs = decode(target / filename)
                 names = [name for name, _ in msgs]

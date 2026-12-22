@@ -1,6 +1,5 @@
 /build*/
 /dist/
-*.pck
 *.tar.gz
 *.zip
 *.mp4
@@ -16,7 +15,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .cache/
-.godot/
 .venv/
 .idea/
 .vscode/
@@ -41,10 +39,10 @@ client_secret*.json
 secrets*.json
 *token*.json
 strava*.json
-export_presets.cfg
-export_credentials.cfg
 
 settings.cfg
+widget.json
+workouts.json
 ustawienia.cfg
 rides/
 summaries/

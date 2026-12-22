@@ -5,7 +5,10 @@ import stat
 import sys
 from contextlib import suppress
 
-from ftms import Erg
+if __package__:
+    from .ftms import Erg
+else:
+    from ftms import Erg
 
 from bleak import BleakClient, BleakScanner
 from bleak.backends.client import get_platform_client_backend_type
@@ -22,6 +25,8 @@ def decode_ftms(data):
     flags = int.from_bytes(data[:2], "little")
     offset = 2 if flags & 1 else 4
     result = {}
+    if not flags & 1 and len(data) >= 4:
+        result["speed_mps"] = int.from_bytes(data[2:4], "little") / 360
     for bit, size, field in (
         (1, 2, ""), (2, 2, "cadence_rpm"), (3, 2, ""), (4, 3, ""),
         (5, 2, ""), (6, 2, "power_w"), (7, 2, ""), (8, 5, ""),
@@ -76,11 +81,15 @@ def emit(kind, **fields):
 
 
 class Radio:
-    def __init__(self):
+    def __init__(self, sink=None):
+        self.sink = sink
         self.devices = {}
         self.scan_task = None
         self.links = {}
         self.erg = None
+
+    def emit(self, kind, **fields):
+        (self.sink or emit)(kind, **fields)
 
     async def cancel(self, task):
         if task:
@@ -99,15 +108,15 @@ class Radio:
                 caps.append("Heart rate")
             if caps:
                 self.devices[device.address] = device
-                emit("device", id=device.address, name=adv.local_name or device.name or "Bluetooth device", roles=roles,
+                self.emit("device", id=device.address, name=adv.local_name or device.name or "Bluetooth device", roles=roles,
                      capabilities=" + ".join(caps))
 
         try:
             async with BleakScanner(detection_callback=found):
                 await asyncio.sleep(6)
         except Exception:
-            emit("error", message="Check Bluetooth and permissions. Scan again or try the demo.")
-        emit("scan_done")
+            self.emit("error", message="Check Bluetooth and permissions. Scan again or try the demo.")
+        self.emit("scan_done")
 
     async def connect(self, key, seq, role="trainer"):
         lost = asyncio.Event()
@@ -116,7 +125,7 @@ class Radio:
             if device is None:
                 device = await BleakScanner.find_device_by_address(key, timeout=6)
                 if device is None or device.address != key:
-                    emit("error", role=role, seq=seq, message="Could not find the selected device.")
+                    self.emit("error", role=role, seq=seq, message="Could not find the selected device.")
                     return
             timeout = 75 if role == "hr" else 30
             async with asyncio.timeout(timeout + 35) as deadline, BleakClient(
@@ -129,7 +138,7 @@ class Radio:
                         def notify(_, data, parser=decode, label=source):
                             fields = parser(data)
                             if fields:
-                                emit("sample", role=role, seq=seq, source=label, **fields)
+                                self.emit("sample", role=role, seq=seq, source=label, **fields)
                         try:
                             await client.start_notify(char, notify)
                             active.append(source)
@@ -138,8 +147,8 @@ class Radio:
                 if not active:
                     raise RuntimeError()
                 deadline.reschedule(None)
-                emit("state", role=role, seq=seq, state="Connected", message=" + ".join(active))
-                erg = Erg(client, seq, emit) if role == "trainer" else None
+                self.emit("state", role=role, seq=seq, state="Connected", message=" + ".join(active))
+                erg = Erg(client, seq, self.emit) if role == "trainer" else None
                 try:
                     if erg:
                         await erg.discover()
@@ -149,9 +158,9 @@ class Radio:
                     if erg:
                         self.erg = None
                         await erg.close()
-                emit("state", role=role, seq=seq, state="Disconnected", message="Connection lost. Reconnecting…")
+                self.emit("state", role=role, seq=seq, state="Disconnected", message="Connection lost. Reconnecting…")
         except Exception:
-            emit("error", role=role, seq=seq, message="Check that the device is in range and available. Retry or try the demo.")
+            self.emit("error", role=role, seq=seq, message="Check that the device is in range and available. Retry or try the demo.")
         finally:
             if self.devices.get(key) is device:
                 self.devices.pop(key, None)
@@ -174,7 +183,7 @@ class Radio:
             if action == "connect":
                 self.links[role] = asyncio.create_task(self.connect(cmd["id"], cmd["seq"], role))
             else:
-                emit("state", role=role, seq=cmd["seq"], state="Disconnected", message="Device disconnected.")
+                self.emit("state", role=role, seq=cmd["seq"], state="Disconnected", message="Device disconnected.")
 
     async def close(self):
         await asyncio.gather(*(self.cancel(task) for task in (self.scan_task, *self.links.values())))

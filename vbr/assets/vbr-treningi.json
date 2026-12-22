@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "workouts": [
+    {
+      "id": "vbr-20-spin",
+      "name": "Easy spin",
+      "name_pl": "Lekka jazda",
+      "level": "easy",
+      "duration_s": 1200,
+      "blocks": [
+        [240, 50],
+        [360, 60],
+        [360, 65],
+        [240, 45]
+      ],
+      "roles": [
+        "warmup",
+        "work",
+        "work",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-20-pairs",
+      "name": "Tempo pairs",
+      "name_pl": "Dwie serie tempa",
+      "level": "moderate",
+      "duration_s": 1200,
+      "blocks": [
+        [300, 50],
+        [240, 80],
+        [60, 55],
+        [240, 80],
+        [60, 55],
+        [300, 45]
+      ],
+      "roles": [
+        "warmup",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-20-surges",
+      "name": "Short surges",
+      "name_pl": "Krótkie zrywy",
+      "level": "hard",
+      "duration_s": 1200,
+      "blocks": [
+        [180, 50],
+        [180, 65],
+        [30, 110],
+        [60, 55],
+        [30, 110],
+        [60, 55],
+        [30, 110],
+        [60, 55],
+        [30, 110],
+        [60, 55],
+        [30, 110],
+        [60, 55],
+        [30, 110],
+        [60, 55],
+        [300, 45]
+      ],
+      "roles": [
+        "warmup",
+        "warmup",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-30-base",
+      "name": "Steady base",
+      "name_pl": "Równa jazda tlenowa",
+      "level": "easy",
+      "duration_s": 1800,
+      "blocks": [
+        [300, 50],
+        [1200, 65],
+        [300, 45]
+      ],
+      "roles": [
+        "warmup",
+        "work",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-30-pyramid",
+      "name": "Tempo pyramid",
+      "name_pl": "Piramida tempa",
+      "level": "moderate",
+      "duration_s": 1800,
+      "blocks": [
+        [300, 50],
+        [240, 70],
+        [240, 80],
+        [240, 85],
+        [240, 80],
+        [240, 70],
+        [300, 45]
+      ],
+      "roles": [
+        "warmup",
+        "work",
+        "work",
+        "work",
+        "work",
+        "work",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-30-efforts",
+      "name": "One-minute efforts",
+      "name_pl": "Minutowe wysiłki",
+      "level": "hard",
+      "duration_s": 1800,
+      "blocks": [
+        [240, 50],
+        [240, 70],
+        [60, 110],
+        [120, 55],
+        [60, 110],
+        [120, 55],
+        [60, 110],
+        [120, 55],
+        [60, 110],
+        [120, 55],
+        [60, 110],
+        [120, 55],
+        [60, 110],
+        [120, 55],
+        [240, 45]
+      ],
+      "roles": [
+        "warmup",
+        "warmup",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-40-endurance",
+      "name": "Rolling endurance",
+      "name_pl": "Zmienna wytrzymałość",
+      "level": "easy",
+      "duration_s": 2400,
+      "blocks": [
+        [300, 50],
+        [420, 70],
+        [180, 60],
+        [420, 70],
+        [180, 60],
+        [420, 70],
+        [180, 60],
+        [300, 45]
+      ],
+      "roles": [
+        "warmup",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-40-triples",
+      "name": "Tempo triples",
+      "name_pl": "Trzy serie tempa",
+      "level": "moderate",
+      "duration_s": 2400,
+      "blocks": [
+        [300, 50],
+        [480, 85],
+        [120, 55],
+        [480, 85],
+        [120, 55],
+        [480, 85],
+        [120, 55],
+        [300, 45]
+      ],
+      "roles": [
+        "warmup",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-40-threshold",
+      "name": "Threshold repeats",
+      "name_pl": "Powtórzenia progowe",
+      "level": "hard",
+      "duration_s": 2400,
+      "blocks": [
+        [300, 50],
+        [300, 70],
+        [180, 100],
+        [120, 55],
+        [180, 100],
+        [120, 55],
+        [180, 100],
+        [120, 55],
+        [180, 100],
+        [120, 55],
+        [180, 100],
+        [120, 55],
+        [300, 45]
+      ],
+      "roles": [
+        "warmup",
+        "warmup",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "work",
+        "recovery",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-60-base",
+      "name": "Long base",
+      "name_pl": "Długa jazda tlenowa",
+      "level": "easy",
+      "duration_s": 3600,
+      "blocks": [
+        [480, 50],
+        [720, 65],
+        [1200, 70],
+        [720, 65],
+        [480, 45]
+      ],
+      "roles": [
+        "warmup",
+        "work",
+        "work",
+        "work",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-60-tempo",
+      "name": "Long tempo",
+      "name_pl": "Długie tempo",
+      "level": "moderate",
+      "duration_s": 3600,
+      "blocks": [
+        [300, 50],
+        [300, 65],
+        [1080, 85],
+        [360, 55],
+        [1080, 85],
+        [480, 45]
+      ],
+      "roles": [
+        "warmup",
+        "warmup",
+        "work",
+        "recovery",
+        "work",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "vbr-60-over-unders",
+      "name": "Over-unders",
+      "name_pl": "Powyżej i poniżej progu",
+      "level": "hard",
+      "duration_s": 3600,
+      "blocks": [
+        [300, 50],
+        [300, 70],
+        [240, 95],
+        [120, 105],
+        [240, 95],
+        [240, 55],
+        [240, 95],
+        [120, 105],
+        [240, 95],
+        [240, 55],
+        [240, 95],
+        [120, 105],
+        [240, 95],
+        [240, 55],
+        [480, 45]
+      ],
+      "roles": [
+        "warmup",
+        "warmup",
+        "work",
+        "work",
+        "work",
+        "recovery",
+        "work",
+        "work",
+        "work",
+        "recovery",
+        "work",
+        "work",
+        "work",
+        "recovery",
+        "cooldown"
+      ]
+    }
+  ]
+}

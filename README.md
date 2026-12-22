@@ -2,223 +2,222 @@
 
 **vbr is 100% vibe-coded.**
 
-An indoor cycling simulator for Linux, Windows and macOS, built with Godot and Python. Ride with a Bluetooth trainer or try the demo. Riding, GPX import, logging and FIT export work offline. Strava uploads are optional and require your approval for each ride.
+vbr keeps your power, heart rate and cadence in a corner of the screen while you watch a film or series. Connect a Bluetooth trainer, a heart rate monitor or both. The always-on-top widget runs locally on Linux, Windows and macOS.
 
-[Start riding](#start-the-app) · [Ride modes](#choose-a-ride-mode) · [Strava setup](#optional-strava-connection) · [Run from source](#run-from-source) · [Build locally](#build-a-desktop-package) · [GitHub releases](#github-releases)
+[Start a ride](#start-a-ride) · [Tested devices](#tested-devices) · [Ramp test](#ramp-test) · [FTP test](#ftp-test) · [Workouts](#workouts) · [Strava](#connect-strava) · [Run from source](#run-from-source)
 
-## Screenshots
+![Big Buck Bunny in fullscreen with the vbr card showing 130 W and a countdown to 220 W in three seconds](docs/screenshots/fullscreen-training-card.png)
 
-These screenshots follow an 18-minute **Short intervals** workout on Pine Pass with simulated trainer and heart rate data.
+In **Training**, a five-second countdown shows the next power target in the center of the screen. In **Open ride**, only the corner widget appears. Select a screenshot to see it at full size.
 
-![Side view of a cyclist climbing a 5.3% grade on Pine Pass during a 276 W interval](docs/screenshots/side-view.png)
-
-| Ride setup | Rider view |
-| --- | --- |
-| [![Seven power intervals based on a 240 W FTP with ERG enabled](docs/screenshots/ride-setup.png)](docs/screenshots/ride-setup.png) | [![A winding forest road from the saddle during a recovery interval](docs/screenshots/rider-view.png)](docs/screenshots/rider-view.png) |
-
-| Metrics only | Ride summary |
-| --- | --- |
-| [![Power, speed, cadence, heart rate and grade above the elevation profile](docs/screenshots/metrics.png)](docs/screenshots/metrics.png) | [![Completed workout with a shareable image, FIT export and optional Strava upload](docs/screenshots/ride-summary.png)](docs/screenshots/ride-summary.png) |
-
-## Start the app
-
-Download the archive for your computer from **Releases** and extract it in full. Each package includes Godot, Python and both helper programs.
-
-| Platform | Archive | Launch |
+| Open ride · Card | Open ride · Compact strip | Training · Compact strip |
 | --- | --- | --- |
-| Linux x86-64 | `vbr-Linux-x86_64.tar.gz` | Open `vbr` in the extracted folder. |
-| Windows x64 | `vbr-Windows-x86_64.zip` | Open `vbr.exe` in the extracted folder. |
-| Mac with Apple silicon | `vbr-macOS-arm64.zip` | Move `vbr.app` to Applications and open it. |
-| Mac with Intel processor | `vbr-macOS-x86_64.zip` | Move `vbr.app` to Applications and open it. |
+| [![Open ride with the full metrics card in the upper right](docs/screenshots/fullscreen-open-card.png)](docs/screenshots/fullscreen-open-card.png) | [![Open ride with a single row of metrics above the film](docs/screenshots/fullscreen-open-strip.png)](docs/screenshots/fullscreen-open-strip.png) | [![Training with the compact strip and a countdown to 220 W](docs/screenshots/fullscreen-training-strip.png)](docs/screenshots/fullscreen-training-strip.png) |
 
-On Linux and Windows, keep `vbr.pck`, `ble/` and `export_fit/` beside the executable. Windows builds are unsigned. The macOS app has an ad hoc signature and no Apple notarization. Your system may warn you or block launch. The release includes `SHA256SUMS` to check the downloaded files.
+The screenshots use simulated readings. The fullscreen examples show vbr over [Big Buck Bunny](https://bbb3d.renderfarming.net/) © 2008 Blender Foundation, Sunflower version © 2013 Janus B. Kristensen ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). The playback controls belong to the video player.
 
-Choose **Try the demo**, select a mode and press Space to ride. **Follow targets** simulates the planned power. Use the slider or arrow keys to take over and set 0–500 W. At zero power the bike can coast or accelerate downhill. Demo rides never control equipment or create activities.
+## Start a ride
 
-The app needs a graphical desktop and OpenGL 3.3. Trainer rides need Bluetooth Low Energy. Grant Bluetooth permission when prompted. On Linux, enable BlueZ and give your user access to the system D-Bus. Demo mode leaves the Bluetooth helper off.
+Extract the entire archive for your platform. Run `vbr` on Linux, `vbr.exe` on Windows or `vbr.app` on macOS. Keep the accompanying files together. The Windows build is unsigned. The macOS build has an ad hoc signature and is not notarized.
 
-## Ride with a trainer
+On first launch, **Ride setup** opens with **Open ride** and **Card** selected. Choose **Try demo** to see the widget immediately without sensors or recording. You can [connect Strava](#connect-strava) from the top bar before pairing any devices.
 
-1. Turn on the trainer. Put on your heart rate strap if you use one. Choose **Ride with a trainer**.
-2. Select **Connect** beside your trainer. The Elite Direto XR-T advertises as **DIRETO XR**. Use the arrows to browse multiple devices. Select **Scan again** if needed.
-3. Under **Heart rate monitor**, select **Connect** beside **HRM-Dual**. A direct strap reading appears as **Bluetooth monitor** in **Live readings**. Each device has its own **Disconnect** button.
-4. Choose **Ride setup** once power appears. **0 W is a valid reading.** A heart rate monitor is optional.
-5. Choose a ride mode, set your combined rider and bike weight (default 85 kg) and select a view. For automatic resistance, save your FTP, check the power limit and turn on **Trainer control**. You can also follow targets manually.
-6. Choose **Start ride** and pedal. After the finish or **Esc → End ride**, save or upload the ride before leaving the summary.
+![First launch of Ride setup with no sensors connected, Scan and Try demo available, and a preview of the Card layout](docs/screenshots/first-launch.png)
 
-## Set or test your FTP
+1. To record a ride, turn on Bluetooth, wake your sensors and choose **Scan**.
+2. Select **Connect** for each device. If several are available, use **Choose…** to pick one by its [Bluetooth name](#tested-devices).
+3. Choose **Card** or **Compact strip**. **Start ride** becomes available when the trainer reports power. With only a heart rate monitor, choose **Open ride** with a time limit or **Until stopped**, then **Start with heart rate**.
+4. Drag the widget by its background. Double-click the background or use the layout button to switch views. The pause button stops the ride timer. Play resumes it.
+5. Right-click the widget or click **…** for **Position**, **Size**, **Opacity**, **Devices** or **Finish ride**. Position, size, layout and opacity carry over to the next launch. Opening **Devices** pauses recording.
+6. The summary shows how the ride ended. Choose **Ride again** for the same plan and goal from zero, or **Ride setup** to change them. Recorded rides have FIT, JPG and Strava options.
 
-Open **FTP** on the home screen or in **Ride setup**. Type your functional threshold power in watts or use the plus and minus buttons. Set the **ERG power limit** and select **Save FTP**. The 200 W preview is only a starting value. Automatic resistance requires a saved FTP.
+**Try demo** disconnects any paired devices and runs locally. Use **… → Set demo power…** to choose watts, including zero, or **Follow targets** to return to the plan. **End preview** shows the demo summary. Demo sessions never create activity logs, images or FIT files and have no upload option.
 
-For an estimate, choose **Take FTP test** on the home screen and connect a trainer, or select **FTP test** in **Ride setup**. Press **Start FTP test**. The first 5 minutes are a warm-up. The next 20 minutes are a continuous effort at your own pace with manual resistance. The screen shows time remaining and average power for that effort. Zero watts counts. A pause during the measured effort, including a pause for signal loss, invalidates the result.
+| Device selection | Ride summary |
+| --- | --- |
+| ![Device selection and layout](docs/screenshots/devices.png) | ![Ride summary and export options](docs/screenshots/summary.png) |
 
-vbr estimates FTP as [95% of the 20-minute average](https://help.trainingpeaks.com/hc/en-us/articles/204071934-How-to-Calculate-Threshold-Values-for-Power-Heart-Rate-or-Pace), rounded to the nearest watt. Choose **Set FTP to … W** in the summary to accept the estimate. Leaving the summary keeps your previous value. Demo results cannot be saved.
+The widget asks the desktop to stay above other windows without taking keyboard focus. On X11 it bypasses window tiling and raises itself over fullscreen video. Window placement, transparency and fullscreen behavior can depend on the desktop compositor. If your video player uses exclusive fullscreen or a separate desktop space, try windowed or borderless playback.
 
-## Choose a ride mode
+## Tested devices
 
+These devices were used for Bluetooth testing on Linux.
 
-| Mode         | How targets change                                                                                                                                                                                                                                                                                                                                     |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Training** | Choose **Tempo**, **Threshold**, **Short intervals** or **Custom**. Select **Edit custom intervals** to change the duration and percentage of FTP for each block. Add or remove blocks and select **Done**. The editor saves up to 40 blocks of 15 seconds to 60 minutes at 20–180% of FTP. The ride ends when the last block ends.                    |
-| **Freeride** | Choose a random pattern below. **New pattern** regenerates it. The chart previews the first five minutes. **Ride length** switches between one 4 km lap, 15, 30, 45, 60, 90 or 120 minutes, and **Until stopped**.                                                                                                                                     |
-| **GPX**      | Select **Load GPX** or ride **Pine Pass**. The current virtual grade changes the target. At 100% intensity the base target is 65% of FTP on flat roads, plus 5 percentage points for each 1% of uphill grade or minus 5 points for each 1% downhill. The base range is 30–120% of FTP. With FTP at 200 W, −6%, flat and +6% produce 70, 130 and 190 W. |
+| Device | Name in the scan | Tested on hardware |
+| --- | --- | --- |
+| Elite Direto XR-T smart trainer | `DIRETO XR` | FTMS and Cycling Power subscriptions, including a 0 W reading at rest |
+| Garmin HRM-Dual chest strap | `HRM-Dual` | Direct Bluetooth connection to the strap for heart rate |
 
+For other models, vbr looks for trainers advertising the Bluetooth Fitness Machine Service (FTMS) or Cycling Power Service and monitors advertising the Heart Rate Service. [ERG control](#power-and-trainer-control) also requires FTMS target power support.
 
-Freeride offers three patterns. **Smooth hills** blends random targets of 45–105% of FTP over each minute. **Rolling walk** takes a random step of up to 8 percentage points every 12 seconds within the same range. **Surges** alternates 30 seconds at 95–115% with 60 seconds at 45–60%.
+## Readings and connection loss
 
-**Intensity** scales targets from 50% to 120% in all three modes. Timed and open-ended rides repeat Pine Pass as needed. The simulated bike moves according to measured power, mass and road grade. GPX uses grade to set a power target in ERG mode. The trainer controls resistance to reach that power.
+Power is measured in watts, heart rate in beats per minute and cadence in revolutions per minute. A dash means no fresh reading. Zero watts is valid. The card adds average power, distance and speed. When the trainer has no speed reading, vbr estimates speed from power, grade and combined rider and bike mass, marked with ≈.
 
-## Automatic resistance on a compatible FTMS trainer
+| Card | Compact strip |
+| --- | --- |
+| ![Live cycling widget with power, heart rate, cadence, timer, speed, distance and average power](docs/screenshots/widget.png) | ![Compact strip with timer, watts, heart rate and cadence](docs/screenshots/strip.png) |
 
-**Trainer control** starts off. Connecting reads capabilities and measurements. With ERG enabled, positive power and at least 35 rpm when cadence is available, the app requests control after the ride starts. The display shows the target and the last power setting confirmed by the trainer. The main power reading is your actual output.
+The strap takes priority over trainer heart rate. Trainer readings expire after 5 seconds and strap readings after 10. A missing strap does not pause a ride with fresh trainer power. Losing the required signal pauses recording and releases ERG. The app tries to reconnect to the selected device. Resume manually when the signal returns. Disconnect a device to stop retrying. If a scan is empty, check device permissions and close other apps using the sensors.
 
-The default ERG limit is 250 W. You can set it between 50 and 800 W. The limit applies to commands sent to the trainer. On the Direto XR-T, the initial request is at most 60 W and increases by up to 10 W per second, within your limit and the trainer's supported range. Lower targets apply at the next update.
+## Ride modes and limits
 
-- Press **R** or **Turn ERG off** to stop automatic control. To turn it back on, pause and use the ERG button.
-- Pausing requests an FTMS reset. **Resume with ERG** starts a fresh ramp. Ending a ride or quitting also requests a reset when control is active.
-- Zero power or cadence below 35 rpm for 1.5 seconds during control switches ERG off. Loss of power data or a disconnect also disarms it. Reconnecting leaves ERG off. The Bluetooth helper requests a reset if it stops receiving updates for five seconds while controlling the trainer.
-- If reset fails or the connection is lost before confirmation, the trainer may retain its previous setting. Check the trainer before riding and reconnect before using ERG again. The app cannot guarantee a reset after a broken Bluetooth link or an abrupt process termination.
+Choose the mode in **Ride setup**. Use **Ride length** for Open ride and Freeride, or **Stop early** for Training and GPX. Pick one goal and choose **Apply**. **Cancel** or Esc keeps the previous choice.
 
-### Sensor behavior
+- **Distance** accepts kilometres with a comma or a point and up to three decimal places. For example, `12,5` and `12.5` both mean 12,500 metres. On Pine Pass that is three full laps and another 500 metres.
+- **Time** accepts whole minutes. With a 37-minute goal, a five-minute pause leaves the target at 37 minutes of riding. Automatic pauses also stop the timer and the current block.
+- You can type a value or use a preset. Tab and Shift+Tab move between controls. Enter confirms a valid value. Open ride and Freeride remember their own goals.
 
-Power and cadence come from FTMS. Cycling Power supplies fallback power. Five seconds without fresh power pauses the ride. The app retries the selected trainer. Choose **Resume** after power returns. Missing cadence or heart rate never pauses a ride.
+| Mode | How the ride ends |
+| --- | --- |
+| Open ride | **Until stopped** by default. Choose time or distance for an automatic finish. Heart rate alone supports timed and open sessions. |
+| Freeride | One 4 km lap of Pine Pass by default. For **Distance**, **Time** or **Until stopped**, the profile repeats and distance and elevation accumulate. Choose Smooth hills, Rolling walk or Surges for changing power targets. |
+| Training | The last block ends the workout. With **Stop early**, the first of the workout finish and the chosen limit ends the ride. A short ride may skip the cooldown. |
+| GPX course | Choose a local GPX track with elevations, up to 32 MiB, or ride Pine Pass. The route ends once, even when the time or distance limit is longer. The target starts at 65% FTP and changes by 5 percentage points per 1% grade, bounded to 30–120% before intensity scaling. |
+| [FTP test](#ftp-test) | A 5-minute warm-up and a 20-minute self-paced effort with manual resistance. The test stops automatically after 25 minutes. |
+| [Ramp test (ERG)](#ramp-test) | The trainer controls resistance. After 5 minutes at 80 W the target starts at 100 W and rises by 20 W each minute. |
 
-The selected Bluetooth strap takes priority. Service discovery can take over a minute on a weak connection. If the strap is slow to connect, give it time or move closer to the Bluetooth adapter. A gap between readings does not disconnect the strap. After ten seconds without a reading, the dashboard falls back to fresh FTMS heart rate or shows a dash. A disconnect or a reported loss of skin contact clears the strap reading immediately. **Check strap contact** means that the monitor reported no usable heart rate. See [Garmin's troubleshooting tips](https://www8.garmin.com/manuals/webhelp/hrm-dual/EN-US/GUID-3EC078D4-D9A8-41F1-A4AE-B07C0D09176E.html).
+An exact tie counts as completing the workout or route. Switching the mode, plan or course clears **Stop early**. The widget shows the current block, its countdown, the next target and the remaining ride goal. A manual finish has its own summary. FIT and JPG reflect only the completed part of the ride.
 
-The app retries a dropped connection independently. **Disconnect** stops retries for the selected device. Direct ANT+ reception is unsupported.
+![Training card showing the current interval, next target and time left until an early stop](docs/screenshots/training.png)
 
-## Routes and controls
+In **Training**, a five-second countdown appears in the center of the widget’s screen before each interval change. It shows the next target in watts and lets clicks pass through to the video. Pausing hides the countdown until you resume. It disappears when the new block starts.
 
-Use **Load GPX** for a local file up to 32 MiB with elevation (`ele`) for every track point (`trkpt`). The importer removes duplicates, computes distance within each segment, joins relative elevation changes and smooths the profile. It skips gaps between segments, times and sensor readings. A failed import keeps your previous route. The scenery is original.
+![Three seconds until the next target of 220 W](docs/screenshots/countdown.png)
 
+## Ramp test
 
-| Key                   | Action                                                                             |
-| --------------------- | ---------------------------------------------------------------------------------- |
-| Space                 | Start, pause or resume                                                             |
-| V                     | Switch between Side view, Rider view and Metrics only, including while paused      |
-| F11                   | Toggle full screen                                                                 |
-| R                     | Turn ERG off during a trainer ride                                                 |
-| Esc                   | Pause menu, back or help on the home screen                                        |
-| Tab, Shift+Tab, Enter | Move between controls and activate the selected one                                |
-| Arrow keys            | Change demo power in 5 W steps, or adjust weight and field of view before starting |
+Select **Ride setup → Ramp test (ERG)**. Connect a trainer with FTMS target power support. No saved FTP is needed. Intensity settings do not affect this test.
 
+1. **Trainer limit · Automatic** uses the trainer's range and any known speed-dependent ratings for this test only. You can choose **Personal limit** instead. Check the displayed ceiling, tick **Allow ERG** and choose **Start ramp test**. The checkbox resets for each test.
+2. Start pedaling. Timing begins after the trainer confirms control. Warm up for 5 minutes with an 80 W target. The ramp begins at 100 W and increases by 20 W every minute. A countdown shows the next target five seconds ahead.
+3. When you cannot hold the target, stop pedaling or click the **red stop button** in the widget. The test automatically ends after 1.5 seconds at zero power or below 35 rpm, or 10 consecutive seconds below 90% of a ramp target. vbr requests an ERG reset when the test ends.
+4. vbr estimates FTP as 75% of the best continuous 60 seconds of measured power after warm-up. A partial final step counts toward that window. For example, 320 W gives 240 W FTP. Choose **Use estimated FTP** to save the result.
 
-Side view uses stationary scenery and exaggerates the vertical scale. Rider view keeps the horizon level and supports a 60°–110° field of view. **Metrics only** turns off both scenes. **Reduce scenery detail** lowers object count and draw distance.
+The test needs at least one full minute after warm-up. Loss of power data, loss of ERG, switching ERG off or completing the last available step ends the test without an estimate. A ramp test cannot be paused or resumed. **Try demo** simulates the targets without controlling a trainer or saving a result.
 
-## Ride summary image
+| Start the ramp | Share the result |
+| --- | --- |
+| ![Ramp test setup with automatic trainer limits](docs/screenshots/ramp-setup.png) | ![Simulated ramp test with a 320 W best minute and 240 W estimated FTP](docs/screenshots/ramp-card.png) |
 
-When you finish a trainer ride or choose **End ride**, vbr saves a square 1440 × 1440 JPG and shows a preview in **Ride summary**. Choose **Show JPG** to find it in your file manager, or **Copy JPG path** to paste its location into a file picker. If the file goes missing while the summary is open, use **Save image again**. Saving works offline. Demo rides do not create an image.
+## FTP test
 
-The image includes distance, active time, elevation gain, average speed, average and peak power, an elevation profile of the ridden section and a power chart. Bars show measured power over active time, including zero watts. The image excludes heart rate, coordinates, GPX file names and device identifiers. **Include heart rate** applies only to FIT files and Strava activity data.
+Already know your functional threshold power (FTP)? Enter it in **Ride setup → Options → FTP** and choose **Apply**. To estimate it from a ride, connect a trainer that reports power and select **Ride mode → FTP test**. You can start without a saved FTP. ERG stays off throughout the test.
 
-## Save a FIT activity
+1. **Warm up for 5 minutes.** The widget counts down to the effort. Warm-up power stays out of the estimate.
+2. **Ride for 20 minutes** at the highest steady power you can sustain for the full effort. Adjust resistance manually. **Effort avg** tracks this part of the test, including coasting at 0 W. The card's **Avg** covers the whole ride.
+3. **Review the result.** At 25 minutes, vbr takes 95% of the unrounded effort average and rounds to the nearest watt. For example, 250 W gives an estimated FTP of 238 W. Choose **Use estimated FTP** to save it for future rides.
 
-In the ride summary, **Include heart rate** defaults to **No** on each ride. Select **Yes** to include available measurements in the next export or upload. **Save FIT file** opens a local save dialog. Use **Show in folder** to find the file. The FIT activity covers the ridden portion only and omits GPS coordinates and sensor identifiers. Heart rate values outside 1–254 bpm are omitted from FIT while other fields are preserved. Demo rides have no export or upload option.
+Pausing during the 20-minute effort, including an automatic pause after losing power readings, invalidates the estimate. Ending early also leaves you without a result. Choose **Ride again** to restart. A demo never updates your FTP.
 
-You can [upload a FIT file manually](https://www.strava.com/upload/select) without setting up the API. The in-app help panel also lets you copy this address.
+| Before the test | JPG for sharing |
+| --- | --- |
+| ![FTP test instructions and widget preview with a simulated Direto XR-T](docs/screenshots/ftp-setup.png) | ![Sample FTP card showing 238 W, with the five-minute warm-up in grey and the 20-minute effort in green](docs/screenshots/ftp-card.png) |
 
-## Optional Strava connection
+## Workouts
 
-### Set up your account
+Open **Training → Workouts**. **Built-in** includes Tempo, Threshold and Short intervals plus twelve more plans. Filter by duration or choose **All** for every length. Click a block in the profile to inspect its power. Choose **Use workout**, then **Start ride** with a trainer or **Try demo** without one.
 
-1. Open **Strava settings** on the home screen. Choose **Copy settings link** and paste the link in your browser, or go to [My API Application](https://www.strava.com/settings/api).
-2. Use your existing personal API application or register one. Set **Authorization Callback Domain** to `localhost` for a new app. [Strava requires a subscription to register an app](https://developers.strava.com/docs/getting-started/). New apps initially work with the owner's account.
-3. Enter the numeric **Client ID** in vbr. Choose **Copy authorization link**. Paste it in your browser, sign in to Strava and approve activity uploads. The requested scope is `activity:write`.
-4. The browser redirects to `http://127.0.0.1:…/strava/callback`. A connection error is expected because vbr runs no local web server. Copy the full address from the address bar, including its query string, into **Redirect URL**. Use the most recent link. The app verifies the return address, state and permission.
-5. Paste your **Client Secret** from Strava's API settings into its masked field in vbr. Keep the secret and redirect URL private. On Linux, you can choose **Remember on this computer** to keep access between sessions. Windows and macOS keep access until you quit. Select **Connect to Strava**. Authorizing alone never uploads a ride.
+| Length | Easy | Moderate | Hard |
+| --- | --- | --- | --- |
+| 20 min | Easy spin | Tempo pairs | Short surges |
+| 30 min | Steady base | Tempo pyramid | One-minute efforts |
+| 40 min | Rolling endurance | Tempo triples | Threshold repeats |
+| 60 min | Long base | Long tempo | Over-unders |
 
-### Upload a finished trainer ride
+![Built-in workouts filtered to 30 minutes and the Tempo pyramid profile](docs/screenshots/workouts.png)
 
-1. In **Ride summary**, set **Include heart rate** as desired and select **Upload to Strava**.
-2. Review the data and choose **Upload now**. vbr builds a fresh FIT file in memory and requests **Virtual Ride** with **Only You** visibility. The upload includes ride time, power, available cadence, simulated speed, distance and elevation, and optional heart rate. It excludes coordinates, the GPX file and device identifiers.
-3. Wait for Strava to finish processing. **Check upload status** checks an existing upload. If the outcome is uncertain, check your Strava activities before uploading manually. The app avoids automatically resending the file.
+### Build Środowe tempo from scratch
 
-vbr sends `sport_type=VirtualRide` to the [Strava Uploads API](https://developers.strava.com/docs/uploads/). The FIT session and lap also use `cycling / virtual_activity`. Strava decides the [final classification](https://support.strava.com/en-us/articles/15401857-virtual-trainer-activities-on-strava). Check the sport type on your activity page.
+1. Choose **Training → + New workout** or **Workouts → My workouts → + New workout**. Enter `Środowe tempo` as the name.
+2. Use **+ Add block** three times. Add **Warm-up** for 5 minutes at 50% FTP, **Work** for 4 minutes at 85% and **Recovery** for 1 minute at 55%.
+3. Select block 2. Open **Repeat series…**, choose blocks 2 through 3 and set **Total repetitions** to 3. This includes the original pair. Check the preview and choose **Apply series**.
+4. Add **Cool-down** for 5 minutes at 45%. Check for 8 blocks and 25 minutes. With 200 W FTP and 100% intensity the first three targets are 100, 170 and 110 W.
+5. Choose **Save**. The plan appears under **My workouts → All** even if you started in a different filter. Choose **Use workout** when ready. You can reopen and edit the plan later.
 
-### Add the image on Strava
+![The eight blocks of Środowe tempo in the workout editor](docs/screenshots/editor.png)
 
-The [public API](https://developers.strava.com/docs/reference/) has no method to attach an activity photo. The JPG stays on your computer until you add it yourself.
+Each workout holds 1–40 blocks of 15–3,600 seconds at 20–180% FTP. Select a row or a bar to edit, move, duplicate or remove that block. Repeated blocks can be edited independently. **Make a copy** opens a draft of a built-in or personal plan. Change its name or blocks, then save. **Save as copy** keeps the original personal plan. A name conflict offers an editable suggestion. **Cancel** discards a draft after confirmation. **Delete** is available only for personal plans.
 
-1. After processing, choose **Copy link and show JPG** in vbr. The app copies the activity link and reveals the JPG in your file manager. If Strava returned no activity ID for a duplicate, use **Show JPG in folder** and find the existing ride on Strava.
-2. Open the link in your browser and select the pencil to edit the activity.
-3. Drag the JPG into **Media** and select **Save**. You can also [choose the image from the file picker](https://support.strava.com/en-us/articles/15401859-how-do-i-add-videos-and-photos-to-my-activity).
+### Power and trainer control
 
-### Local data and credentials
+In **Options**, set your FTP, intensity, combined rider and bike mass, and personal ERG limit. Without a saved FTP, previews and targets use 200 W. The preview and ride round the adjusted percentage first and then round watts. For example, 110% at 95% intensity becomes 105%, or 252 W at 240 W FTP. Changing these settings leaves saved blocks intact.
 
-vbr stores data in `$XDG_DATA_HOME/vbr` (normally `~/.local/share/vbr`) on Linux, `%APPDATA%\vbr` on Windows and `~/Library/Application Support/vbr` on macOS. On Windows, files inherit the folder's access permissions.
+Trainer control needs a saved FTP and a compatible FTMS trainer in Training, Freeride or GPX. Check **Allow trainer control (ERG)** for that ride. The widget shows the workout target separately from the ERG command. The first request is at most 60 W and subsequent requests ramp up within the configured ceiling and the device range. A 250 W ceiling keeps a 252 W target at or below 250 W on the trainer.
 
-The file `settings.cfg` stores view, graphics detail, weight, field of view, FTP, power limit, intensity, Freeride length and custom blocks. On first use the default profile reads compatible settings from version 1.2 or 1.1. Earlier ride logs and Strava credentials stay in their original folders. Connect Strava again in vbr if needed.
+vbr recognizes **DIRETO XR** and **DIRETO XR-T** automatically. The device panel shows the [Elite Direto XR-T power ratings](https://www.elite-it.com/uploads/product/catalog_box_cta_file_en/189/DIRETO_XR-T_25_EN.pdf#page=5) of **1,100 W at 20 km/h** and **2,300 W at 40 km/h**. There is nothing to enter. Your personal ERG limit still defaults to 250 W and can be set from 50 to 800 W.
 
-Ride images stay in `summaries/*.jpg`. Local `rides/*.jsonl` files contain UTC samples and ride events. They may contain heart rate even if you exclude it from FIT. To re-export a completed ride, run the exporter with the log path and a new output name, for example `./export_fit/export_fit path/to/ride.jsonl ride.fit` on Linux. Use `.\export_fit\export_fit.exe` on Windows or `vbr.app/Contents/Resources/helpers/export_fit/export_fit` on macOS. Add `--include-hr` for heart rate.
+For the hardware ceiling, vbr interpolates linearly between the two ratings using fresh speed from the trainer. It uses the lower reference for slower or missing readings and the upper reference above 40 km/h. Actual available resistance can be lower, particularly at low speeds. vbr always enforces the FTMS range. Only the [automatic ramp test](#ramp-test) can exceed your saved personal limit with your explicit approval.
 
-By default, the Strava helper keeps access in memory until you quit. On Linux, if requested, it stores the client credentials and tokens in `strava.cred` using [systemd-creds --user](https://man7.org/linux/man-pages/man1/systemd-creds.1.html). If encryption is unavailable, the connection lasts for the session only. The app refreshes expiring tokens when needed for a request. **Forget on this computer** clears local credentials. To revoke access at Strava, use [My Apps](https://www.strava.com/settings/apps). See [Strava's OAuth guide](https://developers.strava.com/docs/authentication/).
+To turn ERG off, open **…** and choose **Turn off ERG** or press **R** while the menu is open. The shortcut leaves the video player's keys alone when the menu is closed. Pausing, signal loss and ending a ride disarm control. To re-enable it after resuming, use **… → Enable ERG**. Check the trainer if vbr cannot confirm a reset.
+
+## Files and Strava
+
+Real sessions write local JSONL files in `rides/` under the vbr application data directory. This is normally `~/.local/share/vbr` on Linux, `%APPDATA%\vbr` on Windows and `~/Library/Application Support/vbr` on macOS. Set `VBR_DATA_DIR` to use another directory. The data folder also contains the following files.
+
+- `widget.json` stores the display settings, FTP, ERG limit, intensity, ride goals and selected workout ID. On first use vbr reads compatible settings from `settings.cfg`, with fallbacks for the older Mountain Pass and Przełęcz profiles. The old files stay intact.
+- `workouts.json` holds personal plans. On first use the legacy **Custom** blocks or their defaults are imported once. Deleting Custom leaves it deleted. The app verifies a temporary file before replacing this library. If it reports damaged data, back up the file before repairing it. Built-in plans remain available offline.
+- `summaries/` holds local JPG summaries of recorded rides. Use **Save JPG** to keep a copy elsewhere. Personal plans appear as **Custom workout** on the image. Images omit heart rate and GPS data.
+
+Ride logs include available sensor readings, including heart rate. FIT export and upload omit heart rate unless you check **Include heart rate**. Neither includes GPS coordinates or Bluetooth IDs. FIT uses cycling with the virtual activity subtype.
+
+### Connect Strava
+
+Open **Ride setup → Strava** next to **Options**, even before your first ride. The connection is optional. vbr works offline.
+
+![Strava settings with a link to the API dashboard and the Client ID field](docs/screenshots/strava-settings.png)
+
+1. Choose **Open Strava API settings** to find your Client ID and Client Secret. If you need a new API application, follow [Strava’s setup instructions](https://developers.strava.com/docs/getting-started/) and use `127.0.0.1` as the callback domain.
+2. Enter your Client ID and choose **Create sign-in link**. Copy the authorization link into your browser and approve activity uploads.
+3. Copy the entire return URL from the address bar even though the page fails to load. Paste it and the Client Secret into vbr and choose **Authorize**. Linux users can select **Remember on this computer** to save access with `systemd-creds`. Otherwise access lasts until you quit.
+
+After a recorded ride, choose **Upload to Strava… → Upload now** to send the FIT file and request a private virtual ride. You can also authorize from the summary. Verify the activity and visibility on Strava. While the dialog is open, vbr checks processing status up to five times at two-second intervals. If processing takes longer, choose **Check status**. If the result is uncertain, check your activities before retrying. **Ride setup → Strava → Forget access** clears local credentials.
+
+### Add a ride card to Strava
+
+When Strava returns the activity ID, vbr asks **Add your ride card?** Choose **No, thanks** to finish, or **Yes, open editor** to open that ride in your browser. Drag the JPG from the floating vbr window into **Media** and select **Save** on Strava before closing the card.
+
+| After the FIT upload | Drag the card into the editor |
+| --- | --- |
+| ![Optional prompt to open the uploaded activity in Strava](docs/screenshots/strava-prompt.png) | ![Floating window with a draggable JPG preview and a Copy file path button](docs/screenshots/strava-card.png) |
+
+If dragging is unavailable, choose **Copy file path**, click **Media** on Strava and paste the path into the file picker. Closing the card removes the temporary copy. The original stays in `summaries/`. You can also [add the saved JPG later](https://support.strava.com/en-us/articles/15401859-how-do-i-add-videos-and-photos-to-my-activity).
 
 ## Run from source
 
-Install Python 3.13 and [Godot 4.7.2 Standard](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable). Run the commands from the repository root with `godot` on your PATH or set `GODOT` to the editor executable's absolute path. On macOS this is typically `/Applications/Godot.app/Contents/MacOS/Godot`.
+vbr uses Python and Qt Widgets. Use Python 3.13 and a virtual environment. On Windows replace `.venv/bin/python` with `.venv\Scripts\python.exe`.
 
-### Linux and macOS
-
-```bash
-python3.13 -m venv .venv
+```sh
+python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-"${GODOT:-godot}" --path game
+.venv/bin/python main.py
+```
+
+Run `.venv/bin/python main.py --demo` to open the widget directly with simulated readings and no saved ride limit. Linux Bluetooth uses BlueZ. Qt needs the desktop platform libraries for X11 or Wayland.
+
+## Test and package
+
+```sh
 .venv/bin/python tools/check.py
-```
-
-### Windows PowerShell
-
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($env:GODOT) { & $env:GODOT --path game } else { godot --path game }
-.\.venv\Scripts\python.exe tools/check.py
-```
-
-Set `VBR_PYTHON` if you run the source with a different interpreter. The demo works without Bluetooth hardware or a Strava account. The automated checks use temporary settings, simulated devices and mocked Strava responses.
-
-## Build a desktop package
-
-Build on the target operating system and CPU using the source setup above. Install the matching Godot export templates in the editor or point `GODOT_TEMPLATE` at `linux_release.x86_64`, `windows_release_x86_64.exe` or `macos.zip` from the official templates. Linux needs shared libpython. macOS needs the Xcode command line tools.
-
-Run both commands with the virtual environment's interpreter. On Windows use `.\.venv\Scripts\python.exe` in place of `.venv/bin/python`.
-
-```bash
 .venv/bin/python tools/build.py
 .venv/bin/python tools/check.py --package
 ```
 
-After dependencies are installed, building and testing work offline. The build replaces the generated release folder and archive for this platform in `dist/`. PCKPacker and the official release template package the GDScript app. PyInstaller bundles the BLE helper and the FIT exporter, which also handles optional Strava requests. Private JSON lines over standard streams connect the helpers to the app. The release includes dependency licenses in `licenses/`.
+The test suite uses simulated devices and mocked Strava requests. The package check unpacks the archive, runs an isolated GUI session using synthetic readings, starts all twelve bundled workouts, checks the widget screenshot and JPG summary, and decodes a FIT export with CRC validation. The separate `tests/erg_hardware.py` utility sends a real trainer command with explicit confirmation and is excluded from automatic tests.
 
-## GitHub releases
+Build on the target operating system. Local builds, pull requests, pushes to `main` and manual workflow runs use the development version in [vbr/VERSION](vbr/VERSION).
 
-The [Desktop builds workflow](.github/workflows/release.yml) runs on pull requests, pushes to `main`, manual runs and pushes of tags starting with `v`. Use **Actions → Desktop builds → Run workflow** to try all four targets without publishing. Each job verifies the Godot downloads against `tools/godot.sha512`, builds a native archive, extracts it and checks startup, both helper processes, a simulated ride and FIT export. The build artifacts remain available for seven days.
+## Publish a release
 
-To publish a release, commit the version in `game/project.godot` and push the matching tag. For version `1.4`, run these commands on the release commit.
+Push a stable tag in the form `vMAJOR.MINOR.PATCH` on the commit you want to ship. For example, to publish version `0.1.0` from the current commit, run
 
-```bash
-git tag v1.4
-git push origin v1.4
+```sh
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
-Only a matching tag push can publish. After all four builds pass, the release job uses GitHub's built-in token to [create a release](https://cli.github.com/manual/gh_release_create) with the four archives, generated notes and `SHA256SUMS`. No Strava credentials or signing keys are required. The workflow never connects to a trainer or uploads a ride.
+[Desktop builds](.github/workflows/release.yml) takes the version directly from the tag. No version file edit is needed. It builds Linux x86-64, Windows x86-64 and macOS for Apple silicon and Intel. Each runner unpacks its archive, runs the app offline and verifies its version. After all four pass, GitHub Releases publishes **vbr 0.1.0** with release notes, four versioned archives such as `vbr-0.1.0-Linux-x86_64.tar.gz` and `SHA256SUMS`. Other workflow runs only produce test artifacts.
 
-## Additional checks
+## License
 
-These examples use a Linux shell. The port check also needs Linux desktop tools.
-
-
-| Command                                                                                                       | Purpose                                                                                                             |
-| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `.venv/bin/python tests/packaged.py --window`                                                                 | Synthetic trainer ride, FIT export and screenshots of the Strava setup and review screens                           |
-| `.venv/bin/python tests/packaged.py --direto --window`                                                        | One DIRETO XR, temporary test scene, packaged helpers and temporary FIT                                             |
-| `.venv/bin/python tests/packaged.py --garmin`                                                                 | One DIRETO XR and one HRM-Dual, independent strap disconnect and temporary FIT with and without heart rate          |
-| `VBR_TEST_GARMIN=1 "${GODOT:-godot}" --headless --path game --script ../tests/garmin.gd`                      | Observe one HRM-Dual for 90 seconds after the first reading. Add one DIRETO XR if found. Print counts and gaps only |
-| `.venv/bin/python tests/ports.py dist/vbr-Linux-x86_64/vbr --scan --strava`                                   | Check startup, demo, BLE scan, Strava setup and shutdown using X11, xdotool and ss                                  |
-| `"${GODOT:-godot}" --path game --script ../tests/window.gd -- "$PWD/build/shots"`                             | Check both views and capture the application window                                                                 |
-| `XDG_DATA_HOME="$(mktemp -d)" "${GODOT:-godot}" --path game --script ../tests/photo.gd -- "$PWD/build/shots"` | Render a synthetic interval workout, check the JPG and save preview screenshots                                     |
-| `"${GODOT:-godot}" --path game --script ../tests/performance.gd`                                              | Print a benchmark at 1920 × 1080                                                                                    |
-| `.venv/bin/python tools/film.py`                                                                              | Record the desktop demo to `dist/vbr.mp4`                                                                           |
-
-
-For standalone Godot tests on Linux, set `XDG_DATA_HOME` to a temporary directory to isolate test settings. The automated test suite isolates settings on all platforms. It covers the ride modes, FTP calculation, controller and protocol using simulated devices. It never writes to a real trainer. The separate `tests/erg_hardware.py` diagnostic changes physical resistance and requires explicit opt-in on an idle, unoccupied trainer.
+vbr source is under the [MIT license](LICENSE). Lato uses the [SIL Open Font License](vbr/assets/OFL.txt). The folder-based distribution includes dynamically linked Qt, PySide6 Essentials and Shiboken. Their package metadata and license texts are included alongside the other third-party notices in `licenses/`. See the [Qt source archives](https://download.qt.io/official_releases/qt/) and [Qt for Python sources](https://download.qt.io/official_releases/QtForPython/).

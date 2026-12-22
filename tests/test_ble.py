@@ -12,7 +12,7 @@ from ble import Radio, decode_cp, decode_ftms, decode_hr, uuid
 class Measurements(unittest.TestCase):
     def test_examples(self):
         packet = bytes.fromhex("44 02 80 0C AF 00 F7 00 99")
-        self.assertEqual(decode_ftms(packet), {"cadence_rpm": 87.5, "power_w": 247, "heart_rate_bpm": 153})
+        self.assertEqual(decode_ftms(packet), {"speed_mps": 3200 / 360, "cadence_rpm": 87.5, "power_w": 247, "heart_rate_bpm": 153})
         for end in range(len(packet)):
             self.assertEqual(decode_ftms(packet[:end]), {})
 

@@ -75,6 +75,17 @@ class StravaTest(unittest.TestCase):
         self.assertFalse(self.app.store.path.exists())
         self.encryption.assert_not_called()
 
+    def test_connect_before_data_folder_exists(self):
+        folder = self.root / "first-run"
+        self.app = strava.Strava(folder, build_fit)
+        self.assertEqual(self.app.handle({"cmd": "open"})["screen"], "setup")
+        self.assertFalse(folder.exists())
+        self.assertTrue(self.connect(True)["remembered"])
+        self.assertFalse((folder / "rides").exists())
+        reopened = strava.Strava(folder, build_fit)
+        self.assertTrue(reopened.handle({"cmd": "open"})["remembered"])
+        self.request.assert_not_called()
+
     def test_remember_rotate_forget(self):
         self.connect(True)
         path = self.app.store.path
