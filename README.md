@@ -205,18 +205,7 @@ Run `.venv/bin/python main.py --demo` to open the widget directly with simulated
 
 The test suite uses simulated devices and mocked Strava requests. The package check unpacks the archive, runs an isolated GUI session using synthetic readings, starts all twelve bundled workouts, checks the widget screenshot and JPG summary, and decodes a FIT export with CRC validation. The separate `tests/erg_hardware.py` utility sends a real trainer command with explicit confirmation and is excluded from automatic tests.
 
-Build on the target operating system. Local builds, pull requests, pushes to `main` and manual workflow runs use the development version in [vbr/VERSION](vbr/VERSION).
-
-## Publish a release
-
-Push a stable tag in the form `vMAJOR.MINOR.PATCH` on the commit you want to ship. For example, to publish version `0.1.0` from the current commit, run
-
-```sh
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-[Desktop builds](.github/workflows/release.yml) takes the version directly from the tag. No version file edit is needed. It builds Linux x86-64, Windows x86-64 and macOS for Apple silicon and Intel. Each runner unpacks its archive, runs the app offline and verifies its version. After all four pass, GitHub Releases publishes **vbr 0.1.0** with release notes, four versioned archives such as `vbr-0.1.0-Linux-x86_64.tar.gz` and `SHA256SUMS`. Other workflow runs only produce test artifacts.
+Build on the target operating system. Local builds use the development version in [vbr/VERSION](vbr/VERSION).
 
 ## License
 
